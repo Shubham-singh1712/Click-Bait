@@ -15,6 +15,9 @@ import {
   AlertOctagon,
   ChevronRight,
   Radio,
+  FileText,
+  RotateCcw,
+  ArrowDown,
 } from "lucide-react";
 import { useVerification } from "../context/VerificationContext";
 import { DEMO_CASES } from "../services/demoCases";
@@ -200,55 +203,298 @@ function Home() {
         </div>
       </section>
 
-      {/* CORE FOUR STATES */}
+      {/* CORE FOUR STATES - VERIFICATION DECISION SYSTEM */}
       <section className="states-explanation-section">
         <div className="section-header">
           <div className="orange-label">EVIDENTIARY TAXONOMY</div>
-          <h2>Four Definitive Assessment States</h2>
+          <h2>
+            One Verification.
+            <br />
+            Four Possible Outcomes.
+          </h2>
           <p className="section-subtitle">
-            CLICKBAIT refuses vague percentages. Every verdict is anchored in deterministic evidence and contextual intelligence.
+            CLICKBAIT does not ask students to guess. It combines authenticity, integrity, threat indicators and institutional evidence before giving a clear verdict.
           </p>
         </div>
 
-        <div className="states-grid">
-          <div className="state-expl-card border-green">
-            <div className="state-icon green-bg">
-              <ShieldCheck size={22} />
+        {/* DECISION FLOW VISUAL PIPELINE */}
+        <div className="decision-flow-pipeline">
+          <div className="flow-card flow-input-card">
+            <div className="flow-step-tag">INPUT / EVIDENCE</div>
+            <div className="flow-node-body">
+              <div className="flow-node-icon input-accent">
+                <FileText size={20} />
+              </div>
+              <div className="flow-node-details">
+                <div className="flow-node-title">DIGITAL NOTICE</div>
+                <div className="flow-node-subtitle">Email / Circular / SMS</div>
+              </div>
             </div>
-            <h4>VERIFIED</h4>
-            <p>
-              Cryptographic verification succeeded. Document hash matches the institutional registry and notice is active.
-            </p>
           </div>
 
-          <div className="state-expl-card border-yellow">
-            <div className="state-icon yellow-bg">
-              <AlertTriangle size={22} />
-            </div>
-            <h4>UNVERIFIED</h4>
-            <p>
-              Authenticity could not be established or content hash has diverged. Does not inherently mean malicious, but caution required.
-            </p>
+          <div className="flow-arrow-separator">
+            <div className="flow-arrow-line"></div>
+            <ArrowRight className="flow-arrow-icon desktop-icon" size={18} />
+            <ArrowDown className="flow-arrow-icon mobile-icon" size={18} />
           </div>
 
-          <div className="state-expl-card border-red">
-            <div className="state-icon red-bg">
-              <ShieldAlert size={22} />
+          {/* 4 COMPACT EVIDENCE CHECKPOINTS */}
+          <div className="flow-checkpoints-card">
+            <div className="checkpoints-meta">
+              <span className="cp-pulse-dot"></span>
+              <span>4 FORENSIC CHECKPOINTS</span>
             </div>
-            <h4>HIGH RISK</h4>
-            <p>
-              Multiple independent technical indicators (SPF/DMARC failure, rogue ASN, suspicious URLs, AI urgency) demand caution.
-            </p>
+            <div className="checkpoints-grid">
+              <div className="checkpoint-item">
+                <div className="cp-icon">
+                  <Fingerprint size={16} />
+                </div>
+                <div className="cp-content">
+                  <span className="cp-label">AUTHENTICITY</span>
+                  <span className="cp-question">"Who sent it?"</span>
+                </div>
+              </div>
+
+              <div className="checkpoint-item">
+                <div className="cp-icon">
+                  <LockKeyhole size={16} />
+                </div>
+                <div className="cp-content">
+                  <span className="cp-label">INTEGRITY</span>
+                  <span className="cp-question">"Was it changed?"</span>
+                </div>
+              </div>
+
+              <div className="checkpoint-item">
+                <div className="cp-icon">
+                  <Radio size={16} />
+                </div>
+                <div className="cp-content">
+                  <span className="cp-label">THREAT SIGNALS</span>
+                  <span className="cp-question">"Looks dangerous?"</span>
+                </div>
+              </div>
+
+              <div className="checkpoint-item">
+                <div className="cp-icon">
+                  <RotateCcw size={16} />
+                </div>
+                <div className="cp-content">
+                  <span className="cp-label">STATUS</span>
+                  <span className="cp-question">"Is it still valid?"</span>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div className="state-expl-card border-purple">
-            <div className="state-icon purple-bg">
-              <AlertOctagon size={22} />
+          <div className="flow-arrow-separator">
+            <div className="flow-arrow-line"></div>
+            <ArrowRight className="flow-arrow-icon desktop-icon" size={18} />
+            <ArrowDown className="flow-arrow-icon mobile-icon" size={18} />
+          </div>
+
+          <div className="flow-card flow-verdict-card">
+            <div className="flow-step-tag">DETERMINISTIC VERDICT</div>
+            <div className="flow-node-body">
+              <div className="flow-node-icon verdict-accent">
+                <ShieldCheck size={20} />
+              </div>
+              <div className="flow-node-details">
+                <div className="flow-node-title">FINAL STATUS</div>
+                <div className="flow-node-subtitle">4 Definitive States</div>
+              </div>
             </div>
-            <h4>REVOKED</h4>
-            <p>
-              Notice was previously authentic, but the registered issuing authority has formally revoked or superseded it.
-            </p>
+          </div>
+        </div>
+
+        {/* FOUR DISTINCT OUTCOME PANELS */}
+        <div className="decision-outcomes-list">
+          {/* VERIFIED */}
+          <div
+            className="outcome-panel panel-verified"
+            onClick={() => handleLaunchDemo("verified")}
+            role="button"
+            tabIndex={0}
+          >
+            <div className="outcome-header-col">
+              <div className="outcome-icon-badge badge-verified">
+                <ShieldCheck size={24} />
+              </div>
+              <div className="outcome-header-text">
+                <div className="outcome-status-title text-green">
+                  ✓ VERIFIED
+                </div>
+                <div className="outcome-tagline">Authenticity confirmed</div>
+              </div>
+            </div>
+
+            <div className="outcome-desc-col">
+              <div className="evidence-type-badge type-verified">
+                Trustworthy Evidence
+              </div>
+              <p className="outcome-text">
+                The notice matches a trusted institutional record and its contents have not been altered.
+              </p>
+            </div>
+
+            <div className="outcome-chips-col">
+              <div className="chips-wrapper">
+                <span className="evidence-chip chip-green">
+                  <span className="chip-dot">•</span> Trusted issuer
+                </span>
+                <span className="evidence-chip chip-green">
+                  <span className="chip-dot">•</span> Content matches
+                </span>
+                <span className="evidence-chip chip-green">
+                  <span className="chip-dot">•</span> Active notice
+                </span>
+              </div>
+              <div className="outcome-inspect-action">
+                <span>View evidence</span>
+                <ChevronRight size={15} />
+              </div>
+            </div>
+          </div>
+
+          {/* UNVERIFIED */}
+          <div
+            className="outcome-panel panel-unverified"
+            onClick={() => handleLaunchDemo("unverified")}
+            role="button"
+            tabIndex={0}
+          >
+            <div className="outcome-header-col">
+              <div className="outcome-icon-badge badge-unverified">
+                <AlertTriangle size={24} />
+              </div>
+              <div className="outcome-header-text">
+                <div className="outcome-status-title text-yellow">
+                  ⚠ UNVERIFIED
+                </div>
+                <div className="outcome-tagline">Authenticity could not be confirmed</div>
+              </div>
+            </div>
+
+            <div className="outcome-desc-col">
+              <div className="evidence-type-badge type-unverified">
+                Insufficient Evidence (Not Malicious)
+              </div>
+              <p className="outcome-text">
+                We could not establish that the notice came from a trusted source. This does not automatically mean it is malicious.
+              </p>
+            </div>
+
+            <div className="outcome-chips-col">
+              <div className="chips-wrapper">
+                <span className="evidence-chip chip-yellow">
+                  <span className="chip-dot">•</span> Source unclear
+                </span>
+                <span className="evidence-chip chip-yellow">
+                  <span className="chip-dot">•</span> Verification incomplete
+                </span>
+                <span className="evidence-chip chip-yellow">
+                  <span className="chip-dot">•</span> Proceed carefully
+                </span>
+              </div>
+              <div className="outcome-inspect-action">
+                <span>View evidence</span>
+                <ChevronRight size={15} />
+              </div>
+            </div>
+          </div>
+
+          {/* HIGH RISK */}
+          <div
+            className="outcome-panel panel-high-risk"
+            onClick={() => handleLaunchDemo("high_risk")}
+            role="button"
+            tabIndex={0}
+          >
+            <div className="outcome-header-col">
+              <div className="outcome-icon-badge badge-high-risk">
+                <ShieldAlert size={24} />
+              </div>
+              <div className="outcome-header-text">
+                <div className="outcome-status-title text-red">
+                  ! HIGH RISK
+                </div>
+                <div className="outcome-tagline">Strong warning signals detected</div>
+              </div>
+            </div>
+
+            <div className="outcome-desc-col">
+              <div className="evidence-type-badge type-high-risk">
+                Evidence of Danger
+              </div>
+              <p className="outcome-text">
+                Multiple independent warning signs suggest that interacting with this notice could be unsafe.
+              </p>
+            </div>
+
+            <div className="outcome-chips-col">
+              <div className="chips-wrapper">
+                <span className="evidence-chip chip-red">
+                  <span className="chip-dot">•</span> Suspicious sender
+                </span>
+                <span className="evidence-chip chip-red">
+                  <span className="chip-dot">•</span> Dangerous link
+                </span>
+                <span className="evidence-chip chip-red">
+                  <span className="chip-dot">•</span> Threat indicators
+                </span>
+              </div>
+              <div className="outcome-inspect-action">
+                <span>View evidence</span>
+                <ChevronRight size={15} />
+              </div>
+            </div>
+          </div>
+
+          {/* REVOKED */}
+          <div
+            className="outcome-panel panel-revoked"
+            onClick={() => handleLaunchDemo("revoked")}
+            role="button"
+            tabIndex={0}
+          >
+            <div className="outcome-header-col">
+              <div className="outcome-icon-badge badge-revoked">
+                <RotateCcw size={24} />
+              </div>
+              <div className="outcome-header-text">
+                <div className="outcome-status-title text-purple">
+                  ↻ REVOKED
+                </div>
+                <div className="outcome-tagline">Previously valid — no longer active</div>
+              </div>
+            </div>
+
+            <div className="outcome-desc-col">
+              <div className="evidence-type-badge type-revoked">
+                Withdrawn / Superseded
+              </div>
+              <p className="outcome-text">
+                The notice was once authentic, but the issuing authority has withdrawn or replaced it.
+              </p>
+            </div>
+
+            <div className="outcome-chips-col">
+              <div className="chips-wrapper">
+                <span className="evidence-chip chip-purple">
+                  <span className="chip-dot">•</span> Previously verified
+                </span>
+                <span className="evidence-chip chip-purple">
+                  <span className="chip-dot">•</span> Authority changed status
+                </span>
+                <span className="evidence-chip chip-purple">
+                  <span className="chip-dot">•</span> Do not rely on old notice
+                </span>
+              </div>
+              <div className="outcome-inspect-action">
+                <span>View evidence</span>
+                <ChevronRight size={15} />
+              </div>
+            </div>
           </div>
         </div>
       </section>
