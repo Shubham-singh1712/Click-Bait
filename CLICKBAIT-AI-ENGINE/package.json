@@ -1,0 +1,26 @@
+{
+  "name": "clickbait-ai-engine",
+  "version": "1.0.0",
+  "description": "AI Security Intelligence Engine for CLICKBAIT - Explainable Threat Analysis & Cognitive Risk Scoring",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  },
+  "keywords": [
+    "clickbait",
+    "ai-security-engine",
+    "threat-intelligence",
+    "phishing-analysis",
+    "explainable-ai",
+    "cybersecurity"
+  ],
+  "author": "CLICKBAIT Team",
+  "license": "ISC"
+}

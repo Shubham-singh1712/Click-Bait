@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clickbait-forensics"
+version = "0.1.0"
+description = "Forensic Email Intelligence, Geolocation & Header Analysis Module for CLICKBAIT"
+authors = [
+    { name = "CLICKBAIT Team", email = "forensics@clickbait.security" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.7.0",
+    "tldextract>=5.1.0"
+]
+
+[project.optional-dependencies]
+geoip = [
+    "geoip2>=4.8.0",
+    "maxminddb>=2.6.0"
+]
+ocr = [
+    "pytesseract>=0.3.10",
+    "opencv-python-headless>=4.9.0",
+    "Pillow>=10.2.0"
+]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-mock>=3.12.0"
+]
+all = [
+    "clickbait-forensics[geoip,ocr,dev]"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
