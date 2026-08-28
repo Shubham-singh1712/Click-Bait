@@ -4,6 +4,7 @@
   "private": true,
   "description": "CLICKBAIT Master Workspace - AI-Powered Threat Detection & Forensic Intelligence Platform",
   "scripts": {
+    "build": "cd Clickbait-frontend && npm install && npm run build",
     "dev:frontend": "cd Clickbait-frontend && npm run dev",
     "dev:backend": "cd \"Backend SIH\" && npm run dev",
     "dev:ai": "cd CLICKBAIT-AI-ENGINE && npm start",

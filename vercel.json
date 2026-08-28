@@ -1,0 +1,10 @@
+{
+  "buildCommand": "cd Clickbait-frontend && npm install && npm run build",
+  "outputDirectory": "Clickbait-frontend/dist",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
