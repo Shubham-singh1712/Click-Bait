@@ -5022,3 +5022,600 @@ input::placeholder {
     gap: 16px;
   }
 }
+
+/* ==========================================================================
+   TWO-LAYER INFORMATION MODEL & STUDENT-FIRST REDESIGN STYLES
+   ========================================================================== */
+
+/* 1. Dashboard Student Findings */
+.student-findings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.student-finding-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: all 0.2s ease;
+  overflow: hidden;
+}
+
+.student-finding-card:hover {
+  border-color: rgba(255, 107, 0, 0.3);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.student-finding-card.has-warning {
+  border-left: 3px solid var(--red);
+}
+
+.student-finding-card.is-clean {
+  border-left: 3px solid var(--green);
+}
+
+.finding-main-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 14px 16px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.finding-header-info {
+  flex: 1;
+}
+
+.finding-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.finding-title-row strong {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.finding-explanation {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.finding-action-tip {
+  font-size: 12px;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 4px 10px;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+.finding-action-tip .tip-label {
+  color: var(--orange);
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+.expand-evidence-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  padding: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.expand-evidence-btn:hover {
+  color: var(--orange);
+  background: rgba(255, 107, 0, 0.1);
+}
+
+.technical-evidence-drawer {
+  background: rgba(0, 0, 0, 0.35);
+  border-top: 1px solid var(--border);
+  padding: 12px 16px;
+}
+
+.drawer-heading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--orange);
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+}
+
+.tech-meta-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tech-meta-item {
+  display: flex;
+  font-size: 12px;
+  line-height: 1.4;
+  gap: 8px;
+}
+
+.tech-meta-item .tech-key {
+  color: var(--text-muted);
+  min-width: 140px;
+  font-weight: 500;
+}
+
+.tech-meta-item .tech-val {
+  color: var(--text);
+  flex: 1;
+}
+
+/* 2. Dashboard Evidentiary Architecture Layers */
+.arch-layer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.arch-plain-text {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.arch-tech-details {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+
+.arch-tech-details .tech-heading {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.arch-tech-details ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* 3. Result Header & Human-Friendly Verdict */
+.human-verdict-box {
+  margin: 16px 0;
+}
+
+.human-verdict-desc {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-top: 6px;
+}
+
+.student-action-callout {
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin: 18px 0 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.student-action-callout.action-safe {
+  background: rgba(34, 197, 94, 0.08);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+}
+
+.student-action-callout.action-caution {
+  background: rgba(234, 179, 8, 0.08);
+  border: 1px solid rgba(234, 179, 8, 0.25);
+}
+
+.student-action-callout.action-danger {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.student-action-callout.action-revoked {
+  background: rgba(168, 85, 247, 0.08);
+  border: 1px solid rgba(168, 85, 247, 0.25);
+}
+
+.action-callout-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.action-safe .action-callout-header { color: var(--green); }
+.action-caution .action-callout-header { color: var(--yellow); }
+.action-danger .action-callout-header { color: var(--red); }
+.action-revoked .action-callout-header { color: var(--purple); }
+
+.action-callout-text {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* 4. What We Found 4-Cards Grid */
+.what-we-found-section {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  margin-top: 10px;
+}
+
+.what-we-found-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.what-we-found-header strong {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.what-we-found-header span {
+  font-size: 12px;
+  color: var(--orange);
+  font-weight: 500;
+}
+
+.findings-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+@media (max-width: 768px) {
+  .findings-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.finding-summary-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.finding-card-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.finding-num-tag {
+  font-family: var(--mono-font, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--orange);
+  background: rgba(255, 107, 0, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.finding-card-title {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.finding-card-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin-bottom: 12px;
+  flex: 1;
+}
+
+.view-tech-evidence-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.2s ease;
+}
+
+.view-tech-evidence-btn:hover {
+  color: var(--orange);
+  border-color: rgba(255, 107, 0, 0.3);
+  background: rgba(255, 107, 0, 0.05);
+}
+
+.finding-tech-drawer {
+  margin-top: 10px;
+  padding: 8px 10px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 6px;
+  border-left: 2px solid var(--orange);
+}
+
+.drawer-tech-tag {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--orange);
+  letter-spacing: 0.05em;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.drawer-tech-val {
+  font-size: 11px;
+  color: var(--text);
+  line-height: 1.4;
+  word-break: break-all;
+}
+
+/* 5. Score Dial & Plain Explanation */
+.score-dial-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 240px;
+}
+
+.score-plain-expl {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.score-desc-text {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.score-action-box {
+  font-size: 12px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 2px solid var(--orange);
+  padding: 6px 10px;
+  border-radius: 4px;
+}
+
+.score-action-box strong {
+  color: var(--orange);
+}
+
+.epistemic-disclaimer {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* 6. Crypto Verification Two-Layer Card */
+.crypto-student-summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  margin: 14px 0 18px 0;
+}
+
+.crypto-student-summary.verified-banner {
+  background: rgba(34, 197, 94, 0.08);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  color: var(--green);
+}
+
+.crypto-student-summary.revoked-banner {
+  background: rgba(168, 85, 247, 0.08);
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  color: var(--purple);
+}
+
+.crypto-student-summary.unanchored-banner {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.crypto-student-summary div strong {
+  font-size: 13px;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.crypto-student-summary div p {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.toggle-tech-details-btn {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 8px 14px;
+  width: 100%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  transition: all 0.2s ease;
+}
+
+.toggle-tech-details-btn:hover {
+  background: rgba(255, 107, 0, 0.06);
+  border-color: rgba(255, 107, 0, 0.3);
+  color: var(--orange);
+}
+
+.crypto-raw-details-drawer {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 7. Master Technical Evidence Section in Result.jsx */
+.technical-evidence-master-section {
+  margin-top: 32px;
+}
+
+.tech-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tech-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tech-title-group h3 {
+  font-size: 18px;
+  color: var(--text);
+  margin: 0;
+}
+
+.tech-section-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 2px 0 0 0;
+}
+
+.technical-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 8. Raw Inspector & Telemetry Drawer */
+.raw-inspector-card {
+  margin-top: 24px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.raw-inspector-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.01);
+  transition: background 0.2s;
+}
+
+.raw-inspector-header:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.raw-hint {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+.raw-inspector-drawer {
+  background: #07090e;
+  border-top: 1px solid var(--border);
+  padding: 16px 20px;
+}
+
+.raw-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.raw-json-pre {
+  background: #050608;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-family: var(--mono-font, monospace);
+  font-size: 12px;
+  color: #38bdf8;
+  overflow-x: auto;
+  max-height: 400px;
+  line-height: 1.5;
+}
+
+/* 9. Screenshot Limitation Callout */
+.screenshot-limitation-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: rgba(255, 107, 0, 0.06);
+  border: 1px solid rgba(255, 107, 0, 0.2);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 14px 0;
+  color: var(--orange);
+}
+
+.screenshot-limitation-callout div strong {
+  font-size: 13px;
+  display: block;
+  margin-bottom: 2px;
+  color: var(--orange);
+}
+
+.screenshot-limitation-callout div p {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.4;
+}

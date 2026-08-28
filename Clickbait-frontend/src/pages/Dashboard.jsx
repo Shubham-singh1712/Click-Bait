@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ShieldCheck,
@@ -14,13 +15,21 @@ import {
   Sparkles,
   Link as LinkIcon,
   ChevronRight,
+  ChevronDown,
+  ChevronUp,
   ScanSearch,
+  HelpCircle,
+  CheckCircle2,
+  XCircle,
+  Info,
 } from "lucide-react";
 import { useVerification } from "../context/VerificationContext";
 import { ResultBadge } from "../components/ResultBadge";
 
 function Dashboard() {
   const { history } = useVerification();
+  const [expandedHealth, setExpandedHealth] = useState(null);
+  const [expandedArch, setExpandedArch] = useState(null);
 
   const totalAnalyzed = history.length;
   const verifiedCount = history.filter(
@@ -55,24 +64,32 @@ function Dashboard() {
     (c) => c.geolocation_intelligence?.is_anomaly
   ).length;
 
+  const toggleHealth = (key) => {
+    setExpandedHealth(expandedHealth === key ? null : key);
+  };
+
+  const toggleArch = (key) => {
+    setExpandedArch(expandedArch === key ? null : key);
+  };
+
   return (
     <div className="page dashboard-page">
       <div className="page-header-row">
         <div>
           <div className="orange-label">
             <Activity size={14} />
-            SECURITY INTELLIGENCE
+            SECURITY OVERVIEW
           </div>
-          <h1>Forensic Threat Intelligence Dashboard</h1>
+          <h1>Notice Verification & Threat Overview</h1>
           <p className="page-subtitle">
-            Real-time telemetry on analyzed email communications, authentication failures, cryptographic signatures, and sending infrastructure anomalies.
+            See how notices and emails sent to students were evaluated across authenticity, warning signals, and safety checks.
           </p>
         </div>
 
         <div className="header-action-group">
           <Link to="/analyze" className="primary-button small">
             <ScanSearch size={16} />
-            Analyze Email
+            Check a Notice
           </Link>
         </div>
       </div>
@@ -85,129 +102,369 @@ function Dashboard() {
           </div>
           <span className="stat-label">Total Analyzed</span>
           <strong className="stat-value">{totalAnalyzed}</strong>
-          <span className="stat-caption">Processed emails</span>
+          <span className="stat-caption">Notices processed</span>
         </div>
 
         <div className="stat-card stat-green">
           <div className="stat-icon">
             <ShieldCheck size={20} />
           </div>
-          <span className="stat-label">Cryptographically Verified</span>
+          <span className="stat-label">Looks Genuine</span>
           <strong className="stat-value">{verifiedCount}</strong>
-          <span className="stat-caption">Valid Ed25519 signature</span>
+          <span className="stat-caption">Confirmed authentic</span>
         </div>
 
         <div className="stat-card stat-yellow">
           <div className="stat-icon">
             <AlertTriangle size={20} />
           </div>
-          <span className="stat-label">Unverified / Modified</span>
+          <span className="stat-label">Couldn't Confirm</span>
           <strong className="stat-value">{unverifiedCount}</strong>
-          <span className="stat-caption">Integrity unanchored</span>
+          <span className="stat-caption">Verify before acting</span>
         </div>
 
         <div className="stat-card stat-red">
           <div className="stat-icon">
             <ShieldAlert size={20} />
           </div>
-          <span className="stat-label">High Risk Threats</span>
+          <span className="stat-label">Warning Signs</span>
           <strong className="stat-value">{highRiskCount}</strong>
-          <span className="stat-caption">Phishing & spoofing</span>
+          <span className="stat-caption">Potential fraud or phishing</span>
         </div>
 
         <div className="stat-card stat-purple">
           <div className="stat-icon">
             <AlertOctagon size={20} />
           </div>
-          <span className="stat-label">Revoked Notices</span>
+          <span className="stat-label">No Longer Valid</span>
           <strong className="stat-value">{revokedCount}</strong>
-          <span className="stat-caption">Superseded on-chain</span>
+          <span className="stat-caption">Withdrawn / Replaced</span>
         </div>
       </div>
 
       {/* 2-COLUMN INTELLIGENCE METRICS */}
       <div className="dashboard-two-column-grid">
-        {/* LEFT COLUMN: AUTHENTICATION & INFRASTRUCTURE */}
+        {/* LEFT COLUMN: WHY SHOULD I BE CAREFUL? */}
         <div className="intel-card">
           <div className="intel-card-header">
             <div className="card-title-group">
               <Server size={18} className="text-orange" />
-              <h3>Authentication & Infrastructure Health</h3>
+              <h3>Why should I be careful?</h3>
             </div>
+            <span className="card-hint">Common warning signals</span>
           </div>
 
-          <div className="breakdown-list">
-            <div className="breakdown-item">
-              <div className="breakdown-info">
-                <strong>SPF Authentication Failures</strong>
-                <span>Unauthorized sender IPs attempting domain spoofing</span>
+          <div className="student-findings-list">
+            {/* Finding 1: SPF */}
+            <div className={`student-finding-card ${spfFailures > 0 ? "has-warning" : "is-clean"}`}>
+              <div
+                className="finding-main-row"
+                onClick={() => toggleHealth("spf")}
+                role="button"
+                tabIndex={0}
+              >
+                <div className="finding-header-info">
+                  <div className="finding-title-row">
+                    <strong>Sender couldn't be verified</strong>
+                    <span className={`status-pill ${spfFailures > 0 ? "status-red" : "status-green"}`}>
+                      {spfFailures > 0 ? `${spfFailures} flagged` : "All clear"}
+                    </span>
+                  </div>
+                  <p className="finding-explanation">
+                    The email could not be fully verified as coming from the organization it claims to represent.
+                  </p>
+                  <div className="finding-action-tip">
+                    <span className="tip-label">Action:</span> Verify the sender address directly through the official campus portal.
+                  </div>
+                </div>
+                <button type="button" className="expand-evidence-btn" aria-label="Toggle technical evidence">
+                  {expandedHealth === "spf" ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                </button>
               </div>
-              <span className={`breakdown-count ${spfFailures > 0 ? "text-red" : "text-green"}`}>
-                {spfFailures}
-              </span>
+
+              {expandedHealth === "spf" && (
+                <div className="technical-evidence-drawer">
+                  <div className="drawer-heading">
+                    <Info size={13} />
+                    <span>TECHNICAL EVIDENCE (SPF AUTHENTICATION)</span>
+                  </div>
+                  <div className="tech-meta-grid">
+                    <div className="tech-meta-item">
+                      <span className="tech-key">Mechanism:</span>
+                      <span className="tech-val">Sender Policy Framework (RFC 7208)</span>
+                    </div>
+                    <div className="tech-meta-item">
+                      <span className="tech-key">Observed Failures:</span>
+                      <span className="tech-val mono-text">{spfFailures} total in audit log</span>
+                    </div>
+                    <div className="tech-meta-item">
+                      <span className="tech-key">Technical Meaning:</span>
+                      <span className="tech-val">Sending IP was not authorized in the DNS TXT SPF record of the claimed From domain.</span>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
 
-            <div className="breakdown-item">
-              <div className="breakdown-info">
-                <strong>DKIM Signature Failures</strong>
-                <span>Tampered message headers or invalid cryptographic keys</span>
+            {/* Finding 2: DKIM */}
+            <div className={`student-finding-card ${dkimFailures > 0 ? "has-warning" : "is-clean"}`}>
+              <div
+                className="finding-main-row"
+                onClick={() => toggleHealth("dkim")}
+                role="button"
+                tabIndex={0}
+              >
+                <div className="finding-header-info">
+                  <div className="finding-title-row">
+                    <strong>Email authenticity is uncertain</strong>
+                    <span className={`status-pill ${dkimFailures > 0 ? "status-red" : "status-green"}`}>
+                      {dkimFailures > 0 ? `${dkimFailures} flagged` : "All clear"}
+                    </span>
+                  </div>
+                  <p className="finding-explanation">
+                    We couldn't confirm that the message remained untouched while being sent.
+                  </p>
+                  <div className="finding-action-tip">
+                    <span className="tip-label">Action:</span> Check if links or attachments look different from typical official announcements.
+                  </div>
+                </div>
+                <button type="button" className="expand-evidence-btn" aria-label="Toggle technical evidence">
+                  {expandedHealth === "dkim" ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                </button>
               </div>
-              <span className={`breakdown-count ${dkimFailures > 0 ? "text-red" : "text-green"}`}>
-                {dkimFailures}
-              </span>
+
+              {expandedHealth === "dkim" && (
+                <div className="technical-evidence-drawer">
+                  <div className="drawer-heading">
+                    <Info size={13} />
+                    <span>TECHNICAL EVIDENCE (DKIM SIGNATURES)</span>
+                  </div>
+                  <div className="tech-meta-grid">
+                    <div className="tech-meta-item">
+                      <span className="tech-key">Mechanism:</span>
+                      <span className="tech-val">DomainKeys Identified Mail (RFC 6376)</span>
+                    </div>
+                    <div className="tech-meta-item">
+                      <span className="tech-key">Observed Failures:</span>
+                      <span className="tech-val mono-text">{dkimFailures} total in audit log</span>
+                    </div>
+                    <div className="tech-meta-item">
+                      <span className="tech-key">Technical Meaning:</span>
+                      <span className="tech-val">Cryptographic signature verification failed or body hash diverged in transit.</span>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
 
-            <div className="breakdown-item">
-              <div className="breakdown-info">
-                <strong>DMARC Strict Policy Rejections</strong>
-                <span>Failed domain alignment policy enforcement</span>
+            {/* Finding 3: DMARC */}
+            <div className={`student-finding-card ${dmarcFailures > 0 ? "has-warning" : "is-clean"}`}>
+              <div
+                className="finding-main-row"
+                onClick={() => toggleHealth("dmarc")}
+                role="button"
+                tabIndex={0}
+              >
+                <div className="finding-header-info">
+                  <div className="finding-title-row">
+                    <strong>Sender and domain don't match</strong>
+                    <span className={`status-pill ${dmarcFailures > 0 ? "status-red" : "status-green"}`}>
+                      {dmarcFailures > 0 ? `${dmarcFailures} flagged` : "All clear"}
+                    </span>
+                  </div>
+                  <p className="finding-explanation">
+                    The sender information doesn't fully match the domain claiming to represent the organization.
+                  </p>
+                  <div className="finding-action-tip">
+                    <span className="tip-label">Action:</span> Watch out for lookalike email addresses with slight spelling differences.
+                  </div>
+                </div>
+                <button type="button" className="expand-evidence-btn" aria-label="Toggle technical evidence">
+                  {expandedHealth === "dmarc" ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                </button>
               </div>
-              <span className={`breakdown-count ${dmarcFailures > 0 ? "text-red" : "text-green"}`}>
-                {dmarcFailures}
-              </span>
+
+              {expandedHealth === "dmarc" && (
+                <div className="technical-evidence-drawer">
+                  <div className="drawer-heading">
+                    <Info size={13} />
+                    <span>TECHNICAL EVIDENCE (DMARC POLICY ALIGNMENT)</span>
+                  </div>
+                  <div className="tech-meta-grid">
+                    <div className="tech-meta-item">
+                      <span className="tech-key">Mechanism:</span>
+                      <span className="tech-val">Domain-based Message Authentication (RFC 7489)</span>
+                    </div>
+                    <div className="tech-meta-item">
+                      <span className="tech-key">Observed Rejections:</span>
+                      <span className="tech-val mono-text">{dmarcFailures} total in audit log</span>
+                    </div>
+                    <div className="tech-meta-item">
+                      <span className="tech-key">Technical Meaning:</span>
+                      <span className="tech-val">Domain alignment failed strict or relaxed policy enforcement.</span>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
 
-            <div className="breakdown-item">
-              <div className="breakdown-info">
-                <strong>Sending Infrastructure Anomalies</strong>
-                <span>Foreign VPS, Tor exit nodes, or anomalous ASN origins</span>
+            {/* Finding 4: Infrastructure */}
+            <div className={`student-finding-card ${infraAnomalies > 0 ? "has-warning" : "is-clean"}`}>
+              <div
+                className="finding-main-row"
+                onClick={() => toggleHealth("infra")}
+                role="button"
+                tabIndex={0}
+              >
+                <div className="finding-header-info">
+                  <div className="finding-title-row">
+                    <strong>Email came from an unusual location</strong>
+                    <span className={`status-pill ${infraAnomalies > 0 ? "status-yellow" : "status-green"}`}>
+                      {infraAnomalies > 0 ? `${infraAnomalies} unusual origins` : "Expected routes"}
+                    </span>
+                  </div>
+                  <p className="finding-explanation">
+                    The message appears to have originated from infrastructure that may not normally be associated with the claimed sender.
+                  </p>
+                  <div className="finding-action-tip">
+                    <span className="tip-label">Action:</span> Do not trust payment or login links inside this email without confirmation.
+                  </div>
+                </div>
+                <button type="button" className="expand-evidence-btn" aria-label="Toggle technical evidence">
+                  {expandedHealth === "infra" ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                </button>
               </div>
-              <span className={`breakdown-count ${infraAnomalies > 0 ? "text-yellow" : "text-green"}`}>
-                {infraAnomalies}
-              </span>
+
+              {expandedHealth === "infra" && (
+                <div className="technical-evidence-drawer">
+                  <div className="drawer-heading">
+                    <Info size={13} />
+                    <span>TECHNICAL EVIDENCE (NETWORK & ASN TELEMETRY)</span>
+                  </div>
+                  <div className="tech-meta-grid">
+                    <div className="tech-meta-item">
+                      <span className="tech-key">Mechanism:</span>
+                      <span className="tech-val">GeoIP & Autonomous System Number (ASN) Classification</span>
+                    </div>
+                    <div className="tech-meta-item">
+                      <span className="tech-key">Observed Anomalies:</span>
+                      <span className="tech-val mono-text">{infraAnomalies} flagged in audit log</span>
+                    </div>
+                    <div className="tech-meta-item">
+                      <span className="tech-key">Technical Meaning:</span>
+                      <span className="tech-val">Sender IP mapped to foreign VPS host, bulletproof hosting, or unassociated cloud provider.</span>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>
 
-        {/* RIGHT COLUMN: CORE SECURITY PRINCIPLE & VERIFICATION MODEL */}
+        {/* RIGHT COLUMN: HOW CLICKBAIT REACHED THIS RESULT */}
         <div className="intel-card">
           <div className="intel-card-header">
             <div className="card-title-group">
               <LockKeyhole size={18} className="text-orange" />
-              <h3>Evidentiary Architecture</h3>
+              <h3>How CLICKBAIT reached this result</h3>
             </div>
+            <span className="card-hint">Multi-layer evaluation</span>
           </div>
 
           <div className="architecture-box">
+            {/* Step 1 */}
             <div className="arch-layer">
-              <div className="layer-tag deterministic">Layer 1: Deterministic Proof</div>
-              <p>
-                Ed25519 digital signatures and SHA-256 hash matching against the institutional public key registry.
-              </p>
+              <div
+                className="arch-layer-head"
+                onClick={() => toggleArch("step1")}
+                role="button"
+                tabIndex={0}
+              >
+                <div>
+                  <div className="layer-tag deterministic">1. Is the message genuinely from the organization?</div>
+                  <p className="arch-plain-text">
+                    We check registered identity, digital signatures, and message integrity.
+                  </p>
+                </div>
+                <button type="button" className="expand-evidence-btn">
+                  {expandedArch === "step1" ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                </button>
+              </div>
+
+              {expandedArch === "step1" && (
+                <div className="arch-tech-details">
+                  <span className="tech-heading">Technical Mechanisms:</span>
+                  <ul>
+                    <li>Ed25519 asymmetric cryptographic signatures</li>
+                    <li>SHA-256 canonical body & attachment hashing</li>
+                    <li>Institutional Public Key & Notice Status Registry</li>
+                  </ul>
+                </div>
+              )}
             </div>
 
+            {/* Step 2 */}
             <div className="arch-layer">
-              <div className="layer-tag forensic">Layer 2: Header & GeoIP Forensics</div>
-              <p>
-                RFC822 hop chain tracing, SPF/DKIM validation, and Autonomous System (ASN) route inspection.
-              </p>
+              <div
+                className="arch-layer-head"
+                onClick={() => toggleArch("step2")}
+                role="button"
+                tabIndex={0}
+              >
+                <div>
+                  <div className="layer-tag forensic">2. Does anything look technically suspicious?</div>
+                  <p className="arch-plain-text">
+                    We examine the sender, links, email route, domain, and origin.
+                  </p>
+                </div>
+                <button type="button" className="expand-evidence-btn">
+                  {expandedArch === "step2" ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                </button>
+              </div>
+
+              {expandedArch === "step2" && (
+                <div className="arch-tech-details">
+                  <span className="tech-heading">Technical Mechanisms:</span>
+                  <ul>
+                    <li>RFC822 Received hop chain tracing & MTA timestamp analysis</li>
+                    <li>SPF, DKIM, and DMARC alignment verification</li>
+                    <li>GeoIP, ASN routing & bulletproof host detection</li>
+                    <li>URL token analysis & IP-based redirection checking</li>
+                  </ul>
+                </div>
+              )}
             </div>
 
+            {/* Step 3 */}
             <div className="arch-layer">
-              <div className="layer-tag probabilistic">Layer 3: AI Cognitive Threat Model</div>
-              <p>
-                Identifies psychological urgency, credential harvesting intent, and institutional impersonation.
-              </p>
+              <div
+                className="arch-layer-head"
+                onClick={() => toggleArch("step3")}
+                role="button"
+                tabIndex={0}
+              >
+                <div>
+                  <div className="layer-tag probabilistic">3. Does the message show signs of fraud or manipulation?</div>
+                  <p className="arch-plain-text">
+                    Our AI looks for suspicious language, impersonation, urgency, credential requests, and other warning signs.
+                  </p>
+                </div>
+                <button type="button" className="expand-evidence-btn">
+                  {expandedArch === "step3" ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                </button>
+              </div>
+
+              {expandedArch === "step3" && (
+                <div className="arch-tech-details">
+                  <span className="tech-heading">Technical Mechanisms:</span>
+                  <ul>
+                    <li>Social engineering & psychological pressure classification</li>
+                    <li>Credential harvesting intent extraction</li>
+                    <li>Artificial urgency & financial extortion heuristics</li>
+                    <li>AI findings explicitly surfaced with confidence bounds</li>
+                  </ul>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -218,10 +475,10 @@ function Dashboard() {
         <div className="intel-card-header">
           <div className="card-title-group">
             <Activity size={18} className="text-orange" />
-            <h3>Recent Forensic Investigations</h3>
+            <h3>Recent Verification Checks</h3>
           </div>
           <Link to="/investigations" className="card-header-link">
-            View All Investigations <ChevronRight size={15} />
+            See All Checks <ChevronRight size={15} />
           </Link>
         </div>
 
@@ -231,7 +488,7 @@ function Dashboard() {
             <span>Sender</span>
             <span>Subject</span>
             <span>Verdict</span>
-            <span>Origin IP</span>
+            <span>Origin</span>
             <span>Date</span>
           </div>
 
@@ -247,7 +504,7 @@ function Dashboard() {
                 {c.email_forensics?.from || c.claimed_issuer || "Unknown"}
               </span>
               <span className="subject-col">
-                {c.email_forensics?.subject || c.explanation || "Case Record"}
+                {c.email_forensics?.subject || c.explanation || "Notice Check"}
               </span>
               <span className="badge-col">
                 <ResultBadge status={c.verification_status} />

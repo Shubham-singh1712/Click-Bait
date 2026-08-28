@@ -119,7 +119,7 @@ export function CaseCard({ item }) {
         </div>
 
         <div className="open-report-prompt">
-          <span>Inspect Case</span>
+          <span>See Why</span>
           <ChevronRight size={16} />
         </div>
       </div>

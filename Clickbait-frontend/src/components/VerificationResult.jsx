@@ -54,14 +54,23 @@ function VerificationResult({ result }) {
 
         <h1>
           {verified
-            ? "Authentic Communication"
+            ? "Looks genuine"
             : highRisk
-            ? "Potentially Malicious Communication"
-            : "Communication Could Not Be Confirmed"}
+            ? "Something looks dangerous"
+            : status === "REVOKED"
+            ? "This notice is no longer valid"
+            : "We couldn't confirm it"}
         </h1>
 
         <p>
-          {result.explanation}
+          {result.explanation ||
+            (verified
+              ? "We confirmed the sender and found verified evidence supporting the authenticity of this notice."
+              : highRisk
+              ? "We found multiple warning signs that could indicate impersonation, fraud, or a malicious communication."
+              : status === "REVOKED"
+              ? "This notice may have been genuine before, but the issuing organization has withdrawn or replaced it."
+              : "We don't have enough evidence to say this notice is genuine. Verify before acting.")}
         </p>
       </div>
 

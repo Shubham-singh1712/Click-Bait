@@ -132,25 +132,40 @@ export function OCREvidencePreview({
         <div className="preview-top-bar">
           <div className="preview-heading">
             <span className="ocr-complete-badge">
-              <CheckCircle2 size={14} /> OCR Complete
+              <CheckCircle2 size={14} /> Reading Complete
             </span>
-            <h4>Extracted Visual Evidence</h4>
+            <h4>Reading the Notice</h4>
           </div>
 
           {confidence !== null && (
-            <div className="confidence-pill" title="Tesseract Character Confidence">
+            <div className="confidence-pill" title="Optical Character Recognition Clarity">
               <Percent size={13} />
-              <span>Confidence: <strong>{confidence.toFixed(1)}%</strong></span>
+              <span>Readability: <strong>{confidence.toFixed(1)}%</strong></span>
             </div>
           )}
         </div>
 
-        {/* LOW CONFIDENCE NOTICE IF APPLICABLE */}
+        <p className="ocr-intro-text">
+          CLICKBAIT extracted the text, links and visible sender information from this screenshot.
+        </p>
+
+        {/* SCREENSHOT FORENSIC LIMITATION DISCLAIMER */}
+        <div className="screenshot-limitation-callout">
+          <Info size={18} />
+          <div>
+            <strong>Important note for screenshot verification:</strong>
+            <p>
+              Because this is a screenshot, we cannot inspect hidden email security information such as SPF, DKIM or mail-routing details. For deeper verification, upload the original email (.EML) or paste the raw email headers.
+            </p>
+          </div>
+        </div>
+
+        {/* LOW READABILITY NOTICE IF APPLICABLE */}
         {isLowConfidence && (
           <div className="low-confidence-banner">
             <AlertTriangle size={16} />
             <span>
-              <strong>Notice:</strong> Some text may be difficult to read due to image blur or low resolution. Downstream analysis will proceed on observable extracted tokens.
+              <strong>Notice:</strong> Some text was blurry or low-resolution. Safety analysis will continue on the clearly extracted words and links.
             </span>
           </div>
         )}
@@ -161,7 +176,7 @@ export function OCREvidencePreview({
           <div className="ioc-metric-box">
             <div className="ioc-metric-header">
               <LinkIcon size={14} className="text-orange" />
-              <span>Extracted URLs ({urls.length})</span>
+              <span>Extracted Web Links ({urls.length})</span>
             </div>
             {urls.length === 0 ? (
               <span className="empty-ioc-val">No links detected</span>
@@ -201,7 +216,7 @@ export function OCREvidencePreview({
           <div className="ioc-metric-box">
             <div className="ioc-metric-header">
               <Globe2 size={14} className="text-orange" />
-              <span>Derived Domains ({domains.length})</span>
+              <span>Target Website Domains ({domains.length})</span>
             </div>
             {domains.length === 0 ? (
               <span className="empty-ioc-val">No domains isolated</span>
@@ -220,7 +235,7 @@ export function OCREvidencePreview({
           <div className="ioc-metric-box">
             <div className="ioc-metric-header">
               <Building2 size={14} className="text-orange" />
-              <span>Possible Organization / Issuer</span>
+              <span>Claimed Organization / Sender</span>
             </div>
             <span className="entity-val">
               {possible_organization || possible_sender || "Unknown / Unspecified"}
@@ -261,7 +276,7 @@ export function OCREvidencePreview({
             onClick={() => onContinueAnalysis(evidenceResult)}
           >
             <ShieldCheck size={18} />
-            <span>Continue to Threat Analysis</span>
+            <span>Check for Warning Signs</span>
             <ArrowRight size={16} />
           </button>
         </div>

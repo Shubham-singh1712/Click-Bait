@@ -119,9 +119,9 @@ function Home() {
               Signed by KIIT Placement authority. Valid Ed25519 signature, matching content hash, clean NKN sending ASN.
             </p>
             <div className="demo-card-footer">
-              <span className="demo-metric text-green">Risk: 8/100</span>
+              <span className="demo-metric text-green">Risk signals: 8/100</span>
               <span className="demo-action">
-                Inspect Report <ChevronRight size={15} />
+                See Why <ChevronRight size={15} />
               </span>
             </div>
           </div>
@@ -144,9 +144,9 @@ function Home() {
               Authentic circular format but modified body hash. Embedded payment link redirects to an unverified external VPS.
             </p>
             <div className="demo-card-footer">
-              <span className="demo-metric text-yellow">Risk: 58/100</span>
+              <span className="demo-metric text-yellow">Risk signals: 58/100</span>
               <span className="demo-action">
-                Inspect Report <ChevronRight size={15} />
+                See Why <ChevronRight size={15} />
               </span>
             </div>
           </div>
@@ -169,9 +169,9 @@ function Home() {
               Spoofed SBI address from Amsterdam bulletproof host. SPF/DMARC fail, raw IP phishing link, executable attachment.
             </p>
             <div className="demo-card-footer">
-              <span className="demo-metric text-red">Risk: 92/100</span>
+              <span className="demo-metric text-red">Risk signals: 92/100</span>
               <span className="demo-action">
-                Inspect Report <ChevronRight size={15} />
+                See Why <ChevronRight size={15} />
               </span>
             </div>
           </div>
@@ -194,9 +194,9 @@ function Home() {
               Originally signed by Ministry of Education, but officially revoked in the registry due to updated eligibility rules.
             </p>
             <div className="demo-card-footer">
-              <span className="demo-metric text-purple">Risk: 45/100</span>
+              <span className="demo-metric text-purple">Risk signals: 45/100</span>
               <span className="demo-action">
-                Inspect Report <ChevronRight size={15} />
+                See Why <ChevronRight size={15} />
               </span>
             </div>
           </div>

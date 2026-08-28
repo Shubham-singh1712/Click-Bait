@@ -448,7 +448,7 @@ export function EmailAnalysisInput({ onAnalyze, loading }) {
               }
             >
               <ShieldCheck size={20} />
-              {loading ? "Decomposing & Analyzing..." : "Run Forensic Analysis"}
+              {loading ? "Checking Notice..." : "Check This Notice"}
               <ArrowRight size={18} />
             </button>
           </div>

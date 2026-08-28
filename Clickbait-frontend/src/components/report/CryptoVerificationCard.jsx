@@ -10,11 +10,15 @@ import {
   Building2,
   FileCode2,
   Info,
+  ChevronDown,
+  ChevronUp,
+  Shield,
 } from "lucide-react";
 import { useState } from "react";
 
 export function CryptoVerificationCard({ cryptoData }) {
   const [copied, setCopied] = useState(false);
+  const [showTechDetails, setShowTechDetails] = useState(false);
 
   if (!cryptoData) {
     return null;
@@ -42,7 +46,7 @@ export function CryptoVerificationCard({ cryptoData }) {
     }
   };
 
-  const getStatusBadge = (status, type) => {
+  const getStatusBadge = (status) => {
     const s = status?.toUpperCase();
     if (s === "VALID" || s === "MATCH" || s === "ACTIVE") {
       return (
@@ -65,26 +69,46 @@ export function CryptoVerificationCard({ cryptoData }) {
     );
   };
 
+  const isVerified = signature_status === "VALID" && content_integrity === "MATCH";
+  const isRevoked = notice_status === "REVOKED";
+
   return (
     <div className="report-card crypto-verification-card">
       <div className="card-top-header">
         <div className="card-title-group">
           <LockKeyhole size={20} className="text-orange" />
-          <h3>Cryptographic Verification</h3>
+          <h3>Digital Authenticity & Integrity Check</h3>
         </div>
-        <span className="crypto-standard-pill">Ed25519 Deterministic Proof</span>
+        <span className="crypto-standard-pill">Mathematical Verification</span>
       </div>
 
-      <p className="section-description">
-        Direct mathematical verification against the trusted institutional public key registry and immutable notice anchors.
-      </p>
+      {/* STUDENT SUMMARY BANNER */}
+      <div className={`crypto-student-summary ${isVerified ? "verified-banner" : isRevoked ? "revoked-banner" : "unanchored-banner"}`}>
+        <Shield size={18} />
+        <div>
+          <strong>
+            {isVerified
+              ? "Official digital seal confirmed"
+              : isRevoked
+              ? "Notice officially withdrawn by issuer"
+              : "Standard notice (No institutional digital seal)"}
+          </strong>
+          <p>
+            {isVerified
+              ? "This document was digitally signed with the authorized cryptographic key of the issuing organization."
+              : isRevoked
+              ? "The issuing institution has recorded this notice as revoked or superseded in the central registry."
+              : "This notice does not have an embedded institutional cryptographic seal. Verification relies on email headers and risk signals."}
+          </p>
+        </div>
+      </div>
 
-      {/* CRYPTO STATUS GRID */}
+      {/* 4 CORE CHECKPOINTS GRID */}
       <div className="crypto-grid">
         <div className="crypto-field-box">
           <div className="field-label">
             <Building2 size={15} />
-            <span>Issuing Institution</span>
+            <span>Issuing Organization</span>
           </div>
           <strong className="field-value highlight">{institution_name}</strong>
           {institution_id && <span className="field-sub mono-text">{institution_id}</span>}
@@ -96,11 +120,11 @@ export function CryptoVerificationCard({ cryptoData }) {
             <span>Digital Signature</span>
           </div>
           <div className="field-value">
-            {getStatusBadge(signature_status, "signature")}
+            {getStatusBadge(signature_status)}
           </div>
           <span className="field-sub">
             {signature_status === "VALID"
-              ? "Signed with institutional Ed25519 key"
+              ? "Signed with institutional key"
               : signature_status === "INVALID"
               ? "Signature verification failed"
               : "No digital signature attached"}
@@ -113,14 +137,14 @@ export function CryptoVerificationCard({ cryptoData }) {
             <span>Content Integrity</span>
           </div>
           <div className="field-value">
-            {getStatusBadge(content_integrity, "integrity")}
+            {getStatusBadge(content_integrity)}
           </div>
           <span className="field-sub">
             {content_integrity === "MATCH"
               ? "Exact document hash matched"
               : content_integrity === "MODIFIED"
               ? "Hash mismatch: text altered"
-              : "Integrity unanchored"}
+              : "Content hash not in registry"}
           </span>
         </div>
 
@@ -130,11 +154,11 @@ export function CryptoVerificationCard({ cryptoData }) {
             <span>Notice Status</span>
           </div>
           <div className="field-value">
-            {getStatusBadge(notice_status, "notice")}
+            {getStatusBadge(notice_status)}
           </div>
           <span className="field-sub">
             {notice_status === "ACTIVE"
-              ? "Official notice currently in effect"
+              ? "Notice is currently active"
               : notice_status === "REVOKED"
               ? "Revoked by issuing authority"
               : "Unregistered notice record"}
@@ -142,44 +166,50 @@ export function CryptoVerificationCard({ cryptoData }) {
         </div>
       </div>
 
-      {/* REVOCATION ALERT IF REVOKED */}
-      {revocation_reason && (
-        <div className="revocation-banner">
-          <XCircle size={18} className="text-red" />
-          <div>
-            <strong>Issuing Authority Revocation Notice:</strong>
-            <p>{revocation_reason}</p>
-          </div>
-        </div>
-      )}
+      {/* EXPANDABLE TECHNICAL EVIDENCE (PROGRESSIVE DISCLOSURE) */}
+      <div className="progressive-disclosure-section">
+        <button
+          type="button"
+          className="toggle-tech-details-btn"
+          onClick={() => setShowTechDetails(!showTechDetails)}
+        >
+          <span>{showTechDetails ? "Hide cryptographic technical evidence" : "View cryptographic technical evidence (Keys & Hashes)"}</span>
+          {showTechDetails ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+        </button>
 
-      {/* HASH & REGISTRY DETAILS */}
-      <div className="hash-provenance-box">
-        <div className="hash-row">
-          <span className="hash-label">Evidence SHA-256:</span>
-          <code className="hash-code">
-            {evidence_hash_sha256
-              ? `${evidence_hash_sha256.slice(0, 16)}...${evidence_hash_sha256.slice(-16)}`
-              : "No hash computed"}
-          </code>
-          {evidence_hash_sha256 && (
-            <button
-              type="button"
-              className="copy-hash-btn"
-              onClick={copyHash}
-              title="Copy Full SHA-256 Hash"
-            >
-              {copied ? <Check size={14} className="text-green" /> : <Copy size={14} />}
-              <span>{copied ? "Copied" : "Copy"}</span>
-            </button>
-          )}
-        </div>
+        {showTechDetails && (
+          <div className="crypto-raw-details-drawer">
+            {/* SHA-256 HASH */}
+            {evidence_hash_sha256 && (
+              <div className="hash-display-card">
+                <div className="hash-header">
+                  <span>CANONICAL SHA-256 EVIDENCE DIGEST</span>
+                  <button type="button" className="copy-button" onClick={copyHash}>
+                    {copied ? <Check size={13} className="text-green" /> : <Copy size={13} />}
+                    <span>{copied ? "Copied" : "Copy Hash"}</span>
+                  </button>
+                </div>
+                <div className="hash-box-value mono-text">{evidence_hash_sha256}</div>
+              </div>
+            )}
 
-        {public_key_fingerprint && (
-          <div className="key-fingerprint-row">
-            <span className="hash-label">Public Key Fingerprint:</span>
-            <code className="key-code">{public_key_fingerprint}</code>
-            <span className="status-pill status-green small">Registered</span>
+            {public_key_fingerprint && (
+              <div className="hash-display-card">
+                <div className="hash-header">
+                  <span>REGISTERED PUBLIC KEY FINGERPRINT</span>
+                </div>
+                <div className="hash-box-value mono-text">{public_key_fingerprint}</div>
+              </div>
+            )}
+
+            {blockchain_tx_id && (
+              <div className="hash-display-card">
+                <div className="hash-header">
+                  <span>REGISTRY ANCHOR IDENTIFIER</span>
+                </div>
+                <div className="hash-box-value mono-text">{blockchain_tx_id}</div>
+              </div>
+            )}
           </div>
         )}
       </div>

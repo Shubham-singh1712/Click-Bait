@@ -5,6 +5,8 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronUp,
+  ShieldCheck,
+  HelpCircle,
 } from "lucide-react";
 import { useState } from "react";
 
@@ -20,13 +22,13 @@ export function RiskScoreCard({ riskScore = 0, anomalies = [] }) {
   const getSeverityBadge = (severity) => {
     const s = severity?.toUpperCase() || "LOW";
     if (s === "CRITICAL" || s === "HIGH") {
-      return <span className="indicator-severity high">{s}</span>;
+      return <span className="indicator-severity high">HIGH</span>;
     }
     if (s === "MEDIUM") {
-      return <span className="indicator-severity medium">{s}</span>;
+      return <span className="indicator-severity medium">MODERATE</span>;
     }
     if (s === "LOW") {
-      return <span className="indicator-severity low">{s}</span>;
+      return <span className="indicator-severity low">LOW</span>;
     }
     return <span className="indicator-severity info">INFO</span>;
   };
@@ -35,37 +37,67 @@ export function RiskScoreCard({ riskScore = 0, anomalies = [] }) {
     setExpandedIndex(expandedIndex === idx ? null : idx);
   };
 
+  const getScoreMeaning = (score) => {
+    if (score >= 70) {
+      return {
+        label: "Multiple Warning Signals",
+        desc: "We found strong indicators of potential impersonation, dangerous links, or unauthorized sending origins.",
+        action: "Do not click links or provide credentials.",
+      };
+    }
+    if (score >= 40) {
+      return {
+        label: "Moderate Caution Advised",
+        desc: "Some verification checks could not be completed, or minor anomalies were observed.",
+        action: "Verify with the sender through official channels before acting.",
+      };
+    }
+    return {
+      label: "Low Threat Indicators",
+      desc: "No critical warnings or suspicious signals detected in headers or content.",
+      action: "Standard communication safety precautions apply.",
+    };
+  };
+
+  const scoreMeaning = getScoreMeaning(riskScore);
+
   return (
     <div className="report-card risk-score-card">
       <div className="card-top-header">
         <div className="card-title-group">
           <ShieldAlert size={20} className="text-orange" />
-          <h3>Composite Threat Risk Score</h3>
+          <h3>Observed Threat Signals & Risk Context</h3>
         </div>
-        <span className="card-hint">Multi-factor forensic aggregation</span>
+        <span className="card-hint">Multi-factor security signals</span>
       </div>
 
       <div className="score-summary-layout">
-        {/* SCORE DIAL */}
-        <div className={`score-dial-box ${getScoreColor(riskScore)}`}>
-          <div className="score-number-display">
-            <span className="score-value">{riskScore}</span>
-            <span className="score-max">/ 100</span>
+        {/* SCORE DIAL & STUDENT SUMMARY */}
+        <div className="score-dial-column">
+          <div className={`score-dial-box ${getScoreColor(riskScore)}`}>
+            <div className="score-number-display">
+              <span className="score-value">{riskScore}</span>
+              <span className="score-max">/ 100</span>
+            </div>
+            <span className="score-tier-label">{scoreMeaning.label}</span>
           </div>
-          <span className="score-tier-label">
-            {riskScore >= 70
-              ? "Elevated Threat"
-              : riskScore >= 40
-              ? "Moderate Caution"
-              : "Low Risk"}
-          </span>
+
+          <div className="score-plain-expl">
+            <p className="score-desc-text">{scoreMeaning.desc}</p>
+            <div className="score-action-box">
+              <strong>Tip:</strong> {scoreMeaning.action}
+            </div>
+            <span className="epistemic-disclaimer">
+              * The score aggregates observable technical indicators rather than predicting certainty.
+            </span>
+          </div>
         </div>
 
-        {/* EVIDENCE BREAKDOWN */}
+        {/* EVIDENCE BREAKDOWN ACCORDION */}
         <div className="contributing-evidence-column">
           <div className="evidence-list-title">
-            <strong>Evidence contributing to assessment:</strong>
-            <span>{anomalies.length} observable indicator{anomalies.length === 1 ? "" : "s"}</span>
+            <strong>Detailed Checklist of Observed Signals:</strong>
+            <span>{anomalies.length} signal{anomalies.length === 1 ? "" : "s"} evaluated</span>
           </div>
 
           {anomalies.length === 0 ? (
@@ -94,7 +126,7 @@ export function RiskScoreCard({ riskScore = 0, anomalies = [] }) {
                       </div>
                       <div className="anomaly-header-right">
                         <span className="epistemic-tag">
-                          {anom.fact ? "Header Fact" : "Signal"}
+                          {isExpanded ? "Hide evidence" : "View technical evidence"}
                         </span>
                         {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                       </div>
