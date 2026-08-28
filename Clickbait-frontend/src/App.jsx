@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, Link } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
 
@@ -33,23 +33,49 @@ function App() {
       </main>
 
       <footer className="footer">
-        <div className="footer-brand-line">
-          <strong>CLICKBAIT</strong>
-          <span className="footer-tagline"> — Don't Guess. Verify.</span>
-        </div>
+        <div className="footer-container">
+          <div className="footer-top-row">
+            <div className="footer-brand-section">
+              <div className="footer-brand-header">
+                <span className="footer-logo-text">CLICKBAIT</span>
+                <span className="footer-tagline-badge">Don't Guess. Verify.</span>
+              </div>
+              <p className="footer-description">
+                AI-Powered Email Threat Detection, GeoLocation & Forensic Intelligence Platform
+              </p>
+            </div>
 
-        <p className="footer-sub">
-          AI-Powered Email Threat Detection, GeoLocation & Forensic Intelligence Platform
-        </p>
+            <div className="footer-links-section">
+              <Link to="/analyze" className="footer-link">Analyze Notice</Link>
+              <Link to="/dashboard" className="footer-link">Dashboard</Link>
+              <Link to="/investigations" className="footer-link">Investigations</Link>
+              <Link to="/history" className="footer-link">Audit History</Link>
+            </div>
+          </div>
 
-        <div className="footer-meta-notes">
-          <span>Deterministic Cryptographic Proof</span>
-          <span>•</span>
-          <span>RFC822 Header & Hop Forensics</span>
-          <span>•</span>
-          <span>GeoIP & ASN Telemetry</span>
-          <span>•</span>
-          <span>Tamper-Evident Provenance</span>
+          <div className="footer-divider" />
+
+          <div className="footer-bottom-row">
+            <div className="footer-telemetry-tags">
+              <span className="telemetry-pill">
+                <span className="telemetry-dot green-dot" /> Deterministic Cryptographic Proof
+              </span>
+              <span className="telemetry-pill">
+                <span className="telemetry-dot orange-dot" /> RFC822 Header & Hop Forensics
+              </span>
+              <span className="telemetry-pill">
+                <span className="telemetry-dot blue-dot" /> GeoIP & ASN Telemetry
+              </span>
+              <span className="telemetry-pill">
+                <span className="telemetry-dot purple-dot" /> Tamper-Evident Provenance
+              </span>
+            </div>
+
+            <div className="footer-status-meta">
+              <span className="status-live-dot" />
+              <span>SIH 2026 Security Architecture</span>
+            </div>
+          </div>
         </div>
       </footer>
     </div>
